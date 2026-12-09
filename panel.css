@@ -1,0 +1,37 @@
+#poe-md-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  background: #1b1d22;
+  color: #e8e6e3;
+  border: 1px solid #c8a24a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: 13px/1.4 system-ui, sans-serif;
+  width: 210px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+#poe-md-panel .poe-md-head { display: flex; align-items: center; justify-content: space-between; }
+#poe-md-panel .poe-md-title { font-weight: 600; color: #c8a24a; }
+#poe-md-panel .poe-md-body { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+#poe-md-panel.poe-md-collapsed .poe-md-body { display: none; }
+#poe-md-panel .poe-md-char { font-weight: 600; }
+#poe-md-panel .poe-md-mine { font-size: 12px; opacity: 0.8; }
+#poe-md-panel .poe-md-msg { display: none; font-size: 12px; color: #c8a24a; }
+#poe-md-panel button {
+  background: #c8a24a;
+  color: #111;
+  border: 0;
+  border-radius: 5px;
+  padding: 6px 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#poe-md-panel button.poe-md-secondary { background: #3a3d45; color: #e8e6e3; font-weight: 400; }
+#poe-md-panel button.poe-md-small { font-size: 11px; padding: 3px 6px; opacity: 0.7; }
+#poe-md-panel button.poe-md-min { background: transparent; color: #c8a24a; padding: 0 6px; font-size: 16px; }
+#poe-md-panel button:disabled { opacity: 0.35; cursor: default; }
+#poe-md-panel button:hover:not(:disabled) { filter: brightness(1.1); }
+#poe-md-panel .poe-md-status { font-size: 11px; opacity: 0.55; }

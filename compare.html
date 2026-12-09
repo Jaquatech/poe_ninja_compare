@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build comparison</title>
+<link rel="stylesheet" href="compare.css">
+</head>
+<body>
+<header>
+  <h1 id="title">Build comparison</h1>
+  <nav class="tabs">
+    <button type="button" class="tab active" data-tab="text">Comparison</button>
+    <button type="button" class="tab" data-tab="tree">Passive tree</button>
+  </nav>
+  <div class="actions">
+    <button id="copy">Copy as Markdown</button>
+    <button id="download" class="secondary">Download .md</button>
+    <button id="swap" class="secondary">Swap sides</button>
+    <span id="msg"></span>
+  </div>
+</header>
+<main id="out"><p>Loading…</p></main>
+<section id="tree" hidden></section>
+<script src="tree-0_5.js"></script>
+<script src="tree-0_5-layout.js"></script>
+<script src="core.js"></script>
+<script src="treeview.js"></script>
+<script src="compare.js"></script>
+</body>
+</html>

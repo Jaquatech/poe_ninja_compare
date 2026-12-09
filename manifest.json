@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "poe.ninja Build Compare",
+  "version": "0.4.1",
+  "description": "Compare two PoE2 characters from poe.ninja and copy the comparison as Markdown. Uses only data the page already loaded.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "poe-ninja-compare@jaquatech.com",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "clipboardWrite"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://poe.ninja/poe2/*"
+      ],
+      "js": [
+        "hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://poe.ninja/poe2/*"
+      ],
+      "js": [
+        "tree-0_5.js",
+        "core.js",
+        "bridge.js"
+      ],
+      "css": [
+        "panel.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "compare.html"
+      ],
+      "matches": [
+        "https://poe.ninja/*"
+      ]
+    }
+  ]
+}
