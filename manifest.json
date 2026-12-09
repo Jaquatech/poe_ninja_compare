@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "poe.ninja Build Compare",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Compare two PoE2 characters from poe.ninja and copy the comparison as Markdown. Uses only data the page already loaded.",
   "icons": {
     "16": "assets/icon-16.png",

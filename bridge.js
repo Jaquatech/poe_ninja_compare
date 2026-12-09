@@ -3,7 +3,7 @@
 (() => {
   const api = globalThis.browser || globalThis.chrome;
   const captured = new Map(); // url -> latest entry
-  const VERSION = "v0.4.2";
+  const VERSION = "v0.4.3";
   let treeIndex = null;
 
   window.addEventListener("message", (ev) => {

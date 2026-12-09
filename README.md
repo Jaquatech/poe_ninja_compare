@@ -7,7 +7,7 @@ Firefox extension (MV3, also loads in Chrome and Edge) that reads Path of Exile 
 Design notes, data format and comparison rules are in [PROJECT.md](PROJECT.md).
 
 - Add-on ID: `poe-ninja-compare@jaquatech.com`
-- Current version: 0.4.2 (0.4.0 is signed on AMO as unlisted; 0.4.2 adds the icon)
+- Current version: 0.4.3 (0.4.0 is signed on AMO as unlisted; 0.4.2 added the icon)
 - Needs Firefox 140+ on desktop, 142+ on Android
 
 ## How it gets data
@@ -39,7 +39,7 @@ npx web-ext run --ignore-files "tools/**" PROJECT.md README.md "assets/*.svg" as
 npx web-ext build --ignore-files "tools/**" PROJECT.md README.md "assets/*.svg" assets/logo.png --overwrite-dest
 ```
 
-`lint` must report 0 errors and 0 warnings before submitting (0.4.2 does). `run` opens a temporary Firefox profile with the extension loaded. `build` writes `web-ext-artifacts/poe_ninja_build_compare-<version>.zip`, with `manifest.json` at the zip root. That folder is build output; do not commit it.
+`lint` must report 0 errors and 0 warnings before submitting (0.4.3 does). `run` opens a temporary Firefox profile with the extension loaded. `build` writes `web-ext-artifacts/poe_ninja_build_compare-<version>.zip`, with `manifest.json` at the zip root. That folder is build output; do not commit it.
 
 Before every release, bump `version` in `manifest.json` and `VERSION` in `bridge.js`.
 
