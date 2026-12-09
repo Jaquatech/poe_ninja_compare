@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <title>poe.ninja Build Compare</title>
+  <!-- Wide logo for the landing page / README. Original artwork, MIT, see LICENSE. -->
+  <rect width="640" height="160" rx="20" fill="#14161a"/>
+  <g transform="translate(16 16)">
+    <rect x="4" y="4" width="120" height="120" rx="26" fill="#14161a" stroke="#c8a24a" stroke-width="6"/>
+    <rect x="24" y="28" width="32" height="72" rx="4" fill="#f0a040"/>
+    <rect x="72" y="50" width="32" height="50" rx="4" fill="#5fd35f"/>
+    <rect x="62" y="30" width="4" height="70" fill="#c8a24a"/>
+    <path d="M64 18 L71 25 L64 32 L57 25 Z" fill="#c8a24a"/>
+    <rect x="16" y="100" width="96" height="8" rx="3" fill="#c8a24a"/>
+  </g>
+  <text x="172" y="86" font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#c8a24a">Build Compare</text>
+  <text x="174" y="120" font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="22" fill="#e8e6e3">Compare two PoE2 characters on poe.ninja</text>
+</svg>
