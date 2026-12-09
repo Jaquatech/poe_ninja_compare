@@ -1,11 +1,13 @@
 # poe.ninja Build Compare (browser extension)
 
+![poe.ninja Build Compare](assets/logo.png)
+
 Firefox extension (MV3, also loads in Chrome and Edge) that reads Path of Exile 2 character data from poe.ninja character pages, compares two characters side by side, and exports the result as Markdown. It is the first way the builder web app gets real character data while GGG OAuth is unavailable (see `docs/DESIGN.md`, section 5 and gap 1).
 
 Design notes, data format and comparison rules are in [PROJECT.md](PROJECT.md).
 
 - Add-on ID: `poe-ninja-compare@jaquatech.com`
-- Current version: 0.4.1 (0.4.0 is signed on AMO as unlisted)
+- Current version: 0.4.2 (0.4.0 is signed on AMO as unlisted; 0.4.2 adds the icon)
 - Needs Firefox 140+ on desktop, 142+ on Android
 
 ## How it gets data
@@ -22,6 +24,9 @@ Design notes, data format and comparison rules are in [PROJECT.md](PROJECT.md).
 | `tree-0_5.js`, `tree-0_5-layout.js` | Passive tree data generated from Path of Building `tree.json` |
 | `tools/gen_tree.py` | Regenerates the tree files; not shipped in the package |
 | `PROJECT.md` | Design notes; not shipped in the package |
+| `assets/icon-*.png` | Toolbar, add-ons manager and AMO icons (16, 32, 48, 96, 128 px) |
+| `assets/icon.svg`, `icon-16.svg`, `icon-32.svg` | Icon sources (16 and 32 are pixel-aligned redraws); not shipped |
+| `assets/logo.svg`, `logo.png` | Wide logo for the landing page and README; not shipped |
 
 ## Build and test locally
 
@@ -29,12 +34,12 @@ Prerequisites: Node.js 18+. `web-ext` is Mozilla's CLI.
 
 ```powershell
 cd plugin
-npx web-ext lint --ignore-files "tools/**" PROJECT.md README.md
-npx web-ext run --ignore-files "tools/**" PROJECT.md README.md
-npx web-ext build --ignore-files "tools/**" PROJECT.md README.md --overwrite-dest
+npx web-ext lint --ignore-files "tools/**" PROJECT.md README.md "assets/*.svg" assets/logo.png
+npx web-ext run --ignore-files "tools/**" PROJECT.md README.md "assets/*.svg" assets/logo.png
+npx web-ext build --ignore-files "tools/**" PROJECT.md README.md "assets/*.svg" assets/logo.png --overwrite-dest
 ```
 
-`lint` must report 0 errors and 0 warnings before submitting (0.4.1 does). `run` opens a temporary Firefox profile with the extension loaded. `build` writes `web-ext-artifacts/poe_ninja_build_compare-<version>.zip`, with `manifest.json` at the zip root. That folder is build output; do not commit it.
+`lint` must report 0 errors and 0 warnings before submitting (0.4.2 does). `run` opens a temporary Firefox profile with the extension loaded. `build` writes `web-ext-artifacts/poe_ninja_build_compare-<version>.zip`, with `manifest.json` at the zip root. That folder is build output; do not commit it.
 
 Before every release, bump `version` in `manifest.json` and `VERSION` in `bridge.js`.
 
@@ -47,7 +52,7 @@ The 0.4.0 file is signed in the **unlisted** channel. A version's channel cannot
 3. Submit:
 
    ```powershell
-   npx web-ext sign --channel=listed --ignore-files "tools/**" PROJECT.md README.md
+   npx web-ext sign --channel=listed --ignore-files "tools/**" PROJECT.md README.md "assets/*.svg" assets/logo.png
    ```
 
    Or by hand: Developer Hub, My Add-ons, poe.ninja Build Compare, "Upload New Version", choose "On this site" (listed), upload the zip from `web-ext build`.

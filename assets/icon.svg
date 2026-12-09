@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>poe.ninja Build Compare</title>
+  <!-- Original mark: two stat bars compared side by side on a shared baseline. MIT, see LICENSE. -->
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#14161a" stroke="#c8a24a" stroke-width="6"/>
+  <rect x="24" y="28" width="32" height="72" rx="4" fill="#f0a040"/>
+  <rect x="72" y="50" width="32" height="50" rx="4" fill="#5fd35f"/>
+  <rect x="62" y="30" width="4" height="70" fill="#c8a24a"/>
+  <path d="M64 18 L71 25 L64 32 L57 25 Z" fill="#c8a24a"/>
+  <rect x="16" y="100" width="96" height="8" rx="3" fill="#c8a24a"/>
+</svg>
