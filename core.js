@@ -219,7 +219,8 @@ var PoeCore = (function () {
   }
 
   function skillLine(s) {
-    const act = s.actives.map((a) => a.name + " (L" + a.level + (a.quality ? " Q" + a.quality : "") + ")").join(" + ");
+    // Level is left out when the source does not give it (Mobalytics).
+    const act = s.actives.map((a) => a.name + (a.level ? " (L" + a.level + (a.quality ? " Q" + a.quality : "") + ")" : "")).join(" + ");
     const dps = s.dps.filter((d) => d.dps > 0).map((d) => d.name + " " + num(d.dps)).join("; ");
     return "**" + (act || "?") + "**" + (s.supports.length ? " — " + s.supports.join(", ") : "") + (dps ? " — DPS: " + dps : "");
   }
@@ -239,7 +240,7 @@ var PoeCore = (function () {
   function characterMarkdown(c) {
     const L = [];
     L.push("# " + c.name + " — " + c.class + " L" + c.level);
-    L.push("League: " + c.league + " | Account: " + c.account + (c.updated ? " | poe.ninja data: " + c.updated.slice(0, 16).replace("T", " ") + " UTC" : ""));
+    L.push("League: " + c.league + " | Account: " + c.account + (c.updated ? " | " + (c.source || "poe.ninja") + " data: " + c.updated.slice(0, 16).replace("T", " ") + " UTC" : ""));
     L.push("");
     L.push("## Stats");
     L.push("| Stat | Value |\n|---|---|");

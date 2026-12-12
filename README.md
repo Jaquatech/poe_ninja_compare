@@ -7,12 +7,28 @@ Firefox extension (MV3, also loads in Chrome and Edge) that reads Path of Exile 
 Design notes, data format and comparison rules are in [PROJECT.md](PROJECT.md).
 
 - Add-on ID: `poe-ninja-compare@jaquatech.com`
-- Current version: 0.4.3 (0.4.0 is signed on AMO as unlisted; 0.4.2 added the icon)
+- Current version: 0.5.0 (0.4.0 is signed on AMO as unlisted; 0.4.2 added the icon; 0.5.0 adds Mobalytics copy). Changes: [CHANGELOG.md](CHANGELOG.md), privacy: [PRIVACY.md](PRIVACY.md)
 - Needs Firefox 140+ on desktop, 142+ on Android
 
 ## How it gets data
 
 `hook.js` runs in the page (`world: "MAIN"`) and copies the responses that poe.ninja's own page already requested from its `/api/` routes. `bridge.js` (isolated content script) parses them and keeps the latest character model. The extension never sends requests to poe.ninja or anywhere else. Keep it that way: poe.ninja's builds and profile API is internal and not offered for third-party use.
+
+## Mobalytics character pages (temporary, manual use only)
+
+Until the builder can read characters through GGG OAuth, the extension also adds a small **Copy as Markdown** panel on your own Mobalytics character page (`https://mobalytics.gg/poe-2/profile/<account>/characters/<name>`). It copies the character in the same Markdown format as the poe.ninja export, so the builder's character import (paste or `.md` upload) reads it unchanged.
+
+How it works (`mobalytics.js`):
+
+- Nothing runs until you click the button on a page you opened yourself. There is no background work, no crawling, no bulk or scheduled access, and no request to Mobalytics or anywhere else.
+- On click it reads this page only: the character data the page embedded when it loaded (`window.__PRELOADED_STATE__` script) and the item tooltips the page draws when each item is hovered. Item rolls come from the trade search values the page already holds; a mod keeps its range when the roll cannot be matched for sure.
+- Items the page does not show (for example weapon set 2 until you open that tab) are listed with Mobalytics' mod ids instead of mod text.
+- Not available from Mobalytics: defensive stats, DPS, gem levels and the passive tree version. Those rows stay "-". Passive names come from the bundled tree data, so nodes new in 1.0 show as unknown ids.
+- After moving to another character inside Mobalytics, reload the page (F5) before copying: the embedded data is only for the character the page first loaded.
+
+**Terms risk.** Mobalytics' Terms of Service forbid spiders, robots, crawlers and data mining, and allow only personal, non-commercial use. This feature is meant for copying your own character by hand, one click at a time. Do not automate it, do not use it to collect other players' data in bulk, and do not use it for anything commercial. It is a stopgap: remove it once GGG OAuth import works (delete `mobalytics.js` and its `content_scripts` entry in `manifest.json`, and the panel goes away).
+
+Permission: the extension's content script now also matches `https://mobalytics.gg/poe-2/profile/*`. Firefox lists it as access to mobalytics.gg; it has no other host access.
 
 ## Layout
 
@@ -21,6 +37,8 @@ Design notes, data format and comparison rules are in [PROJECT.md](PROJECT.md).
 | `manifest.json` | MV3 manifest |
 | `hook.js`, `bridge.js`, `core.js`, `panel.css` | Content scripts on `https://poe.ninja/poe2/*` |
 | `compare.html/.js/.css`, `treeview.js` | Compare page (extension page) |
+| `mobalytics.js` | Content script on `https://mobalytics.gg/poe-2/profile/*`: Copy as Markdown for one character |
+| `test/` | `node --test test/` checks the Mobalytics conversion with a made-up fixture; not shipped |
 | `tree-0_5.js`, `tree-0_5-layout.js` | Passive tree data generated from Path of Building `tree.json` |
 | `tools/gen_tree.py` | Regenerates the tree files; not shipped in the package |
 | `PROJECT.md` | Design notes; not shipped in the package |
@@ -33,15 +51,16 @@ Design notes, data format and comparison rules are in [PROJECT.md](PROJECT.md).
 Prerequisites: Node.js 18+. `web-ext` is Mozilla's CLI.
 
 ```powershell
-cd plugin
-npx web-ext lint --ignore-files "tools/**" PROJECT.md README.md "assets/*.svg" assets/logo.png
-npx web-ext run --ignore-files "tools/**" PROJECT.md README.md "assets/*.svg" assets/logo.png
-npx web-ext build --ignore-files "tools/**" PROJECT.md README.md "assets/*.svg" assets/logo.png --overwrite-dest
+cd C:\Tools\poe_ninja_compare
+node --test test/
+npx web-ext lint --ignore-files "tools/**" "test/**" PROJECT.md CHANGELOG.md README.md "assets/*.svg" assets/logo.png
+npx web-ext run --ignore-files "tools/**" "test/**" PROJECT.md CHANGELOG.md README.md "assets/*.svg" assets/logo.png
+npx web-ext build --ignore-files "tools/**" "test/**" PROJECT.md CHANGELOG.md README.md "assets/*.svg" assets/logo.png --overwrite-dest
 ```
 
-`lint` must report 0 errors and 0 warnings before submitting (0.4.3 does). `run` opens a temporary Firefox profile with the extension loaded. `build` writes `web-ext-artifacts/poe_ninja_build_compare-<version>.zip`, with `manifest.json` at the zip root. That folder is build output; do not commit it.
+`lint` must report 0 errors and 0 warnings before submitting. `run` opens a temporary Firefox profile with the extension loaded. `build` writes `web-ext-artifacts/poe_ninja_build_compare-<version>.zip`, with `manifest.json` at the zip root. That folder is build output; do not commit it.
 
-Before every release, bump `version` in `manifest.json` and `VERSION` in `bridge.js`.
+Before every release, bump `version` in `manifest.json` and `VERSION` in `bridge.js`, and add a line to `CHANGELOG.md`. `mobalytics.js` reads the version from the manifest.
 
 ## Sign and submit to AMO as a public listing
 
@@ -52,11 +71,11 @@ The 0.4.0 file is signed in the **unlisted** channel. A version's channel cannot
 3. Submit:
 
    ```powershell
-   npx web-ext sign --channel=listed --ignore-files "tools/**" PROJECT.md README.md "assets/*.svg" assets/logo.png
+   npx web-ext sign --channel=listed --ignore-files "tools/**" "test/**" PROJECT.md CHANGELOG.md README.md "assets/*.svg" assets/logo.png
    ```
 
    Or by hand: Developer Hub, My Add-ons, poe.ninja Build Compare, "Upload New Version", choose "On this site" (listed), upload the zip from `web-ext build`.
-4. Fill in the listing: summary, description, category, a support contact, screenshots of the panel and the compare page, and a privacy note that says it stores two characters in `storage.local` and sends nothing anywhere (matches `data_collection_permissions: none`).
+4. Fill in the listing: summary, description, category, a support contact, screenshots of the panel and the compare page, and a privacy note that says it stores two characters in `storage.local` and sends nothing anywhere (matches `data_collection_permissions: none`). Use [PRIVACY.md](PRIVACY.md) as the privacy policy text; it covers the Mobalytics page too.
 5. Source code: the shipped files are not minified, but `tree-0_5*.js` are generated. If a reviewer asks, upload this folder as source and point to `tools/gen_tree.py` and the PoB `tree.json` it reads.
 6. A listed version goes through review before it is public. Unlisted versions are signed automatically; listed ones can take days.
 
@@ -65,6 +84,7 @@ The 0.4.0 file is signed in the **unlisted** channel. A version's channel cannot
 - **Path of Building license and credit.** The tree files come from PathOfBuilding-PoE2 data. Check its license and credit it in the listing and in the compare page.
 - **poe.ninja.** The extension reads the pages' own API responses. Consider asking poe.ninja before a public listing; their API docs say the builds API is not for third parties.
 - **GGG disclaimer.** Add "This product isn't affiliated with or endorsed by Grinding Gear Games in any way." to the listing.
+- **Mobalytics.** Their terms forbid automated extraction. Before a public listing, decide whether to keep the Mobalytics copy (manual, own character only) or ship it only in your own unlisted build. Say in the listing that it reads the open page on click only.
 - **Name.** "poe.ninja" in the add-on name may read as an official poe.ninja product. A neutral name like "PoE2 Build Compare (for poe.ninja)" is safer.
 
 ### Minimum version tradeoff

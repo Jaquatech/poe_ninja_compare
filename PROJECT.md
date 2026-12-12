@@ -16,6 +16,9 @@ Firefox extension (also works in Chrome/Edge) for comparing two Path of Exile 2 
    - **Passive tree** tab: both builds on one tree. Orange = only mine, green = only theirs, white = both. Hover for stats, "Differences only", "Notable names", zoom/pan.
 4. Panel also has **Copy as Markdown** for a single character and **Dump raw data** for debugging.
 
+## Mobalytics copy (0.5.0, temporary)
+- `mobalytics.js` on `mobalytics.gg/poe-2/profile/*`: one **Copy as Markdown** button. Click-only, reads the open page (inline `window.__PRELOADED_STATE__` script, query `poe-2-live-build-character`) and hovers each item to read its tooltip. Rolls are matched from the item's trade query mins. Output goes through `PoeCore.characterMarkdown`. Remove when GGG OAuth import works. See README for the terms risk.
+
 ## Design decisions
 - **No requests to poe.ninja.** poe.ninja's builds/profiles API is internal and not for third-party use (poe.ninja/docs/api). The extension only copies the responses the page itself already loaded (`hook.js` wraps fetch/XHR in the page). Do not add code that calls poe.ninja endpoints.
 - **Firefox data passing:** `hook.js` posts captured responses as a JSON *string*; `bridge.js` parses it. Firefox wraps page objects (Xray), so writing fields onto them silently fails — that was the v0.2 "Waiting for character data" bug.
