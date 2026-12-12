@@ -3,3 +3,4 @@ web-ext-artifacts/
 *.xpi
 .env
 __pycache__/
+test/out/
