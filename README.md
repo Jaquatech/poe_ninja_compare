@@ -38,7 +38,7 @@ Permission: the extension's content script now also matches `https://mobalytics.
 | `hook.js`, `bridge.js`, `core.js`, `panel.css` | Content scripts on `https://poe.ninja/poe2/*` |
 | `compare.html/.js/.css`, `treeview.js` | Compare page (extension page) |
 | `mobalytics.js` | Content script on `https://mobalytics.gg/poe-2/profile/*`: Copy as Markdown for one character |
-| `test/` | `node --test test/` checks the Mobalytics conversion with a made-up fixture; not shipped |
+| `test/` | `node --test test/mobalytics.test.js` checks the Mobalytics conversion with a made-up fixture; not shipped |
 | `tree-0_5.js`, `tree-0_5-layout.js` | Passive tree data generated from Path of Building `tree.json` |
 | `tools/gen_tree.py` | Regenerates the tree files; not shipped in the package |
 | `PROJECT.md` | Design notes; not shipped in the package |
@@ -52,7 +52,7 @@ Prerequisites: Node.js 18+. `web-ext` is Mozilla's CLI.
 
 ```powershell
 cd C:\Tools\poe_ninja_compare
-node --test test/
+node --test test/mobalytics.test.js
 npx web-ext lint --ignore-files "tools/**" "test/**" PROJECT.md CHANGELOG.md README.md "assets/*.svg" assets/logo.png
 npx web-ext run --ignore-files "tools/**" "test/**" PROJECT.md CHANGELOG.md README.md "assets/*.svg" assets/logo.png
 npx web-ext build --ignore-files "tools/**" "test/**" PROJECT.md CHANGELOG.md README.md "assets/*.svg" assets/logo.png --overwrite-dest

@@ -1,4 +1,4 @@
-// Run: node --test test/
+// Run: node --test test/mobalytics.test.js
 // Synthetic fixture shaped like a Mobalytics character page's embedded state (no real player data).
 const test = require("node:test");
 const assert = require("node:assert");
